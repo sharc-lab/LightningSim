@@ -16,7 +16,7 @@ LightningSim has been tested on a server with a 64-core Intel Xeon Gold 6226R CP
 
 LightningSim expects AMD/Xilinx Vitis HLS (a part of the [Vitis Unified Software Platform][4]) to be present on the machine it is running on. This includes [setting up the environment, as described in the Vitis HLS documentation.][5]
 
-All testing has been performed using Vitis HLS 2021.1, though we expect any recent version of Vitis HLS to work.
+LightningSim has been tested with Vitis HLS 2023.1, 2024.1, and 2025.1, and we expect other recent versions to work. (The original LightningSim evaluation used Vitis HLS 2021.1.) With Vitis 2025.1 and later, set up the environment by sourcing `Vitis/settings64.sh` from the unified Vitis installation.
 
 [Conda][6] is required to install LightningSim. Conda may be installed following the instructions at [this link.][7] (We recommend using the [Miniconda installer.][8])
 
@@ -52,7 +52,15 @@ lightningsim /path/to/vitis_hls_project/solution1
 >
 > Please note that LightningSim is expecting the path to a _solution_ directory, not a _project_ directory. The solution directory resides directly under the project directory, alongside the file `hls.app`, and is usually named `solution1`.
 
-By default, the LightningSim web server interface will start on http://127.0.0.1:8080/. You can change the port number by passing the `--port` argument to the `lightningsim` command.
+By default, LightningSim runs in command-line mode: it runs your testbench, simulates the design, and prints the start and end cycles of the top-level function and each sub-function. If the testbench fails (returns a non-zero exit code or crashes), LightningSim stops and reports the error instead of a cycle count.
+
+To use the interactive web interface instead, pass the `--gui` flag:
+
+```bash
+lightningsim --gui /path/to/vitis_hls_project/solution1
+```
+
+In `--gui` mode, the web server starts on the first free port from http://127.0.0.1:8080/ to http://127.0.0.1:8099/. You can choose a specific port by passing the `--port` argument.
 
 > **Note**
 >
@@ -66,8 +74,8 @@ By default, the LightningSim web server interface will start on http://127.0.0.1
 >
 > This will make the web interface available on your local machine at http://127.0.0.1:8080/.
 
-By default, LightningSim will wait for Vitis HLS to start its next C synthesis run before starting simulation. This is indicated on the web interface by the status message &ldquo;Waiting for next C synthesis run&hellip;&rdquo; alongside a link labeled &ldquo;(skip),&rdquo; which can be clicked to start simulation immediately using the results of the last C synthesis run.
+In `--gui` mode, LightningSim will by default wait for Vitis HLS to start its next C synthesis run before starting simulation. This is indicated on the web interface by the status message &ldquo;Waiting for next C synthesis run&hellip;&rdquo; alongside a link labeled &ldquo;(skip),&rdquo; which can be clicked to start simulation immediately using the results of the last C synthesis run.
 
-You can also start simulation immediately by passing the `--skip-wait-for-synthesis` argument to the `lightningsim` command.
+You can also start simulation immediately by passing the `--skip-wait-for-synthesis` argument to the `lightningsim` command (this only applies in `--gui` mode).
 
 All available command-line options can be viewed by running `lightningsim --help`.
