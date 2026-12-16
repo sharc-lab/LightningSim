@@ -2,3 +2,9 @@ python:
   - 3.10
   - 3.11
   - 3.12
+# The bundled LLVM fork does not build with GCC 15+ (missing <cstdint> includes).
+# Pin to the compiler that built v0.2.6.
+c_compiler_version:
+  - 14
+cxx_compiler_version:
+  - 14

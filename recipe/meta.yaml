@@ -30,7 +30,6 @@ requirements:
     - pip
     - setuptools-rust
     - libedit
-    - libxml2
     - ncurses
     - zlib
     - zstd

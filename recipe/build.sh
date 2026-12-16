@@ -12,6 +12,7 @@ cmake -S llvm-project/llvm -B llvm-project/llvm/build \
     -DLLVM_TOOLCHAIN_TOOLS='llvm-link;llvm-extract;opt' \
     -DLLVM_BUILD_LLVM_DYLIB=ON \
     -DLLVM_LINK_LLVM_DYLIB=ON \
+    -DLLVM_ENABLE_LIBXML2=OFF \
     -DCMAKE_BUILD_TYPE=Release
 cmake --build llvm-project/llvm/build
 cmake --install llvm-project/llvm/build --strip
